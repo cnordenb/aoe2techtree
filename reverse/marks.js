@@ -1,4 +1,3 @@
-const NEXT_STEP = new Map([[undefined, markRequired], ['required', markExcluded], ['excluded', removeExcluded]]);
 const marks = new Map();
 
 function ascendantsOf(item, parents, found = new Set()) {
@@ -17,8 +16,8 @@ function withDescendants(item, parents) {
 const isExcluded = (item) => marks.get(item) === 'excluded';
 
 function markRequired(item, parents) {
+    [item, ...ascendantsOf(item, parents)].filter(isExcluded).forEach((each) => removeExcluded(each, parents));
     marks.set(item, 'required');
-    [...ascendantsOf(item, parents)].filter(isExcluded).forEach((ascendant) => removeExcluded(ascendant, parents));
 }
 
 function markExcluded(item, parents) {
@@ -29,8 +28,12 @@ function removeExcluded(item, parents) {
     withDescendants(item, parents).filter(isExcluded).forEach((each) => marks.delete(each));
 }
 
-function moveToNextMark(item, parents) {
-    NEXT_STEP.get(marks.get(item))(item, parents);
+function toggleRequired(item, parents) {
+    marks.get(item) === 'required' ? marks.delete(item) : markRequired(item, parents);
+}
+
+function toggleExcluded(item, parents) {
+    isExcluded(item) ? removeExcluded(item, parents) : markExcluded(item, parents);
 }
 
 function civHasItem(civLists, item) {

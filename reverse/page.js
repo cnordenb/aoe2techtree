@@ -47,6 +47,13 @@ function showMark(node) {
     SVG(node.querySelector('.mark')).attr('href', picture);
 }
 
+function changeMark(event, item, toggle) {
+    event.preventDefault();
+    toggle(item, parentsByItem());
+    document.querySelectorAll('#root .node').forEach(showMark);
+    listCivs();
+}
+
 function drawMarkableItem(node, elementHeight, treeHeight, draw) {
     drawOriginalItem(node, elementHeight, treeHeight, draw);
     SVG(`#${node.id}`)
@@ -57,11 +64,8 @@ function drawMarkableItem(node, elementHeight, treeHeight, draw) {
     SVG(`#${node.id}_overlay`)
         .front()
         .off('click')
-        .click(() => {
-            moveToNextMark(itemOf(node.id), parentsByItem());
-            document.querySelectorAll('#root .node').forEach(showMark);
-            listCivs();
-        });
+        .on('click', (event) => changeMark(event, itemOf(node.id), toggleRequired))
+        .on('contextmenu', (event) => changeMark(event, itemOf(node.id), toggleExcluded));
     showMark(document.getElementById(node.id));
 }
 
