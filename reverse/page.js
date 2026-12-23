@@ -1,6 +1,7 @@
 const loadOriginalFile = loadJson;
 const drawOriginalItem = drawItem;
 const MARK_PICTURES = new Map([['required', '/img/check.png'], ['excluded', '/img/cross.png']]);
+const drawnItems = new Map();
 
 function loadCivTree(civName) {
     return new Promise((resolve) => loadOriginalFile(`../data/trees/${civName.toUpperCase()}.json`, resolve));
@@ -14,10 +15,15 @@ function loadFileOrMergedTree(file, callback) {
     }
 }
 
+function createPicture(address, description) {
+    const picture = document.createElement('img');
+    picture.src = address;
+    picture.alt = description;
+    return picture;
+}
+
 function createCivEntry(civName) {
-    const logo = document.createElement('img');
-    logo.src = `/img/Civs/${civName.toLowerCase()}.png`;
-    logo.alt = '';
+    const logo = createPicture(`/img/Civs/${civName.toLowerCase()}.png`, '');
     const entry = document.createElement('li');
     entry.append(logo, data.strings[data.civs[civName].name_string_id]);
     return entry;
@@ -29,6 +35,27 @@ function listCivs() {
         .map(createCivEntry)
         .sort((a, b) => a.textContent.localeCompare(b.textContent, getCompareLocale()));
     document.getElementById('civlist').replaceChildren(...entries);
+}
+
+function createItemEntry(item) {
+    const {use_type: kind, picture_index: number, name_string_id: name} = drawnItems.get(item);
+    const entry = document.createElement('li');
+    entry.append(createPicture(`/img/${kind}/${number}.png`, formatName(data.strings[name])));
+    return entry;
+}
+
+function createFilterColumn([mark, picture]) {
+    const items = [...marks.keys()].filter((item) => marks.get(item) === mark);
+    const list = document.createElement('ul');
+    list.append(...items.map(createItemEntry));
+    const column = document.createElement('div');
+    column.append(createPicture(picture, mark), list);
+    return column;
+}
+
+function fillBars() {
+    listCivs();
+    document.getElementById('filterlist').replaceChildren(...[...MARK_PICTURES].map(createFilterColumn));
 }
 
 const itemOf = (nodeId) => nodeId.split('_', 2).join('_');
@@ -51,11 +78,12 @@ function changeMark(event, item, toggle) {
     event.preventDefault();
     toggle(item, parentsByItem());
     document.querySelectorAll('#root .node').forEach(showMark);
-    listCivs();
+    fillBars();
 }
 
 function drawMarkableItem(node, elementHeight, treeHeight, draw) {
     drawOriginalItem(node, elementHeight, treeHeight, draw);
+    drawnItems.set(itemOf(node.id), node);
     SVG(`#${node.id}`)
         .image()
         .addClass('mark')
@@ -73,7 +101,7 @@ function showReversedTree() {
     civ(Object.keys(data.civs)[0]);
     document.getElementById('key__table').replaceChildren();
     create_colour_key();
-    listCivs();
+    fillBars();
 }
 
 loadJson = loadFileOrMergedTree;
