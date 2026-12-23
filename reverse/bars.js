@@ -1,4 +1,5 @@
-const MARK_PICTURES = new Map([['required', '/img/check.png'], ['excluded', '/img/cross.png']]);
+const MARK_FOLDER = new URL('../img/', document.currentScript.src).pathname;
+const MARK_PICTURES = new Map([['required', `${MARK_FOLDER}check.png`], ['excluded', `${MARK_FOLDER}cross.png`]]);
 const itemNameIds = new Map();
 const parents = new Map();
 let civilizations = [];

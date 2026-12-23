@@ -58,7 +58,7 @@ function readCivilizations() {
     return Object.entries(data.civs).map(([name, civ]) => ({
         name,
         nameId: civ.name_string_id,
-        emblem: `/img/Civs/${name.toLowerCase()}.png`,
+        emblem: `${IMG_FOLDER}Civs/${name.toLowerCase()}.png`,
         lists: civ,
     }));
 }
