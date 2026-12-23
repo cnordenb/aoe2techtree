@@ -49,11 +49,21 @@ function createCivEntry(civName) {
 }
 
 function listCivs() {
-    const entries = Object.keys(data.civs)
+    const civNames = Object.keys(data.civs);
+    const entries = civNames
         .filter((civName) => fitsEveryMark(data.civs[civName]))
         .map(createCivEntry)
         .sort((a, b) => a.textContent.localeCompare(b.textContent, getCompareLocale()));
+    document.getElementById('civcount').textContent = `${entries.length}/${civNames.length}`;
     document.getElementById('civlist').replaceChildren(...entries);
+    fitCivColumns();
+}
+
+function fitCivColumns() {
+    const bar = document.getElementById('metainfo');
+    const {classList} = document.getElementById('civlist');
+    classList.remove('two-columns');
+    classList.toggle('two-columns', bar.scrollHeight > bar.clientHeight);
 }
 
 function createMarkEntries([mark, picture]) {
@@ -133,3 +143,4 @@ function showReversedTree() {
 loadJson = loadFileOrMergedTree;
 drawItem = drawMarkableItem;
 displayData = showReversedTree;
+window.addEventListener('resize', fitCivColumns);

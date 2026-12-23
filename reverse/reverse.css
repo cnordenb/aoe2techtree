@@ -25,10 +25,19 @@
     list-style: none;
 }
 
-#civlist {
+#civcount {
+    margin: 0;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+#civlist:not(.two-columns) {
+    font-size: 1.5em;
+}
+
+#civlist.two-columns {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    align-content: start;
 }
 
 #civlist li,
