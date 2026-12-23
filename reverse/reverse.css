@@ -107,3 +107,8 @@
     font-size: 0.85em;
     overflow-y: auto;
 }
+
+:lang(br) #filterlist,
+:lang(pl) #filterlist {
+    font-size: 0.78em;
+}

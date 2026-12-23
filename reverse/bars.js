@@ -19,10 +19,10 @@ function createEntry(control, address, description, nameId) {
     return entry;
 }
 
-function createCivEntry({name, nameId}) {
+function createCivEntry({name, nameId, emblem}) {
     const link = document.createElement('a');
     link.href = `${window.location.search}#${name}`;
-    return createEntry(link, `img/Civs/${name.toLowerCase()}.png`, '', nameId);
+    return createEntry(link, emblem, '', nameId);
 }
 
 function listCivs() {

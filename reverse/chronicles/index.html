@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <base href="../../chronicles/">
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <title>Age of Empires II Chronicles Tech Tree</title>
+    <link rel="stylesheet" href="../fonts/merriweather.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reverse/reverse.css">
+</head>
+
+<body>
+<div id="container">
+    <div id="wrapper">
+        <div id="metainfo">
+            <h2 id="civcount"></h2>
+            <ul id="civlist"></ul>
+        </div>
+        <div id="techtree"></div>
+        <div id="rightbar">
+            <div id="rightcontent">
+                <ul id="filterlist"></ul>
+                <div class="buildingindex">
+                    <hr>
+                    <table id="buildingindex__table">
+                    </table>
+                </div>
+                <div class="key">
+                    <table id="key__table">
+                    </table>
+                </div>
+                <div class="locale-switcher">
+                    <select id="localeselect" onchange="changeLocale()">
+                    </select>
+                </div>
+                <div class="credits">
+                    <p>
+                        <a href="../reverse/">» DE</a>
+                        |
+                        <a href="../reverse/ror/">» RoR</a>
+                        |
+                        A project by <a href="https://siegeengineers.org" rel="author">Siege Engineers</a>.
+                    </p>
+                    <p>
+                        Age of Empires II &copy; Microsoft Corporation.<br>
+                        <b>aoe2techtree</b> was created under Microsoft's
+                        "<a href="https://www.xbox.com/en-us/developers/rules"
+                            rel="nofollow">Game Content Usage Rules</a>"
+                        using assets from Age of Empires II, and it is not endorsed by or affiliated with Microsoft.
+                    </p>
+                </div>
+            </div>
+            <button id="rightbarbutton" type="button" aria-label="Side panel" aria-controls="rightcontent"
+                    aria-expanded="true">»</button>
+        </div>
+    </div>
+</div>
+<div hidden>
+    <div id="helptext"></div>
+    <div id="helptext__x_ref__container"></div>
+</div>
+<script src="../js/svg.min.js"></script>
+<script src="../js/techtree.js"></script>
+<script src="../js/main.js"></script>
+<script src="../reverse/merge.js"></script>
+<script src="../reverse/marks.js"></script>
+<script src="../reverse/categories.js"></script>
+<script src="../reverse/bars.js"></script>
+<script src="../reverse/page.js"></script>
+</body>
+</html>

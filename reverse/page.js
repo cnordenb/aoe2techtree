@@ -55,7 +55,12 @@ function fillColourKey() {
 }
 
 function readCivilizations() {
-    return Object.entries(data.civs).map(([name, civ]) => ({name, nameId: civ.name_string_id, lists: civ}));
+    return Object.entries(data.civs).map(([name, civ]) => ({
+        name,
+        nameId: civ.name_string_id,
+        emblem: `/img/Civs/${name.toLowerCase()}.png`,
+        lists: civ,
+    }));
 }
 
 function showReversedTree() {

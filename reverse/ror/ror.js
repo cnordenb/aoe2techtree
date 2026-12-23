@@ -8,8 +8,12 @@ function listsOf(techtree) {
 }
 
 function readCivilizations() {
-    return Object.entries(data.techtrees)
-        .map(([name, techtree]) => ({name, nameId: data.civ_names[name], lists: listsOf(techtree)}));
+    return Object.entries(data.techtrees).map(([name, techtree]) => ({
+        name,
+        nameId: data.civ_names[name],
+        emblem: `img/Civs/${name.toLowerCase()}.png`,
+        lists: listsOf(techtree),
+    }));
 }
 
 const isOwned = (item) => civilizations.some(({lists}) => civHasItem(lists, item));
