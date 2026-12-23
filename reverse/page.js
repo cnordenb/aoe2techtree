@@ -38,14 +38,17 @@ function createPicture(address, description) {
     return picture;
 }
 
-function createEntry(address, description, nameId) {
+function createEntry(control, address, description, nameId) {
+    control.append(createPicture(address, description), formatName(data.strings[nameId]));
     const entry = document.createElement('li');
-    entry.append(createPicture(address, description), formatName(data.strings[nameId]));
+    entry.append(control);
     return entry;
 }
 
 function createCivEntry(civName) {
-    return createEntry(`/img/Civs/${civName.toLowerCase()}.png`, '', data.civs[civName].name_string_id);
+    const link = document.createElement('a');
+    link.href = `../${window.location.search}#${civName}`;
+    return createEntry(link, `/img/Civs/${civName.toLowerCase()}.png`, '', data.civs[civName].name_string_id);
 }
 
 function listCivs() {
@@ -66,10 +69,17 @@ function fitCivColumns() {
     classList.toggle('two-columns', bar.scrollHeight > bar.clientHeight);
 }
 
+function createMarkEntry(item, mark, picture) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.addEventListener('click', (event) => changeMark(event, item, () => marks.delete(item)));
+    return createEntry(button, picture, mark, drawnItems.get(item).name_string_id);
+}
+
 function createMarkEntries([mark, picture]) {
     return [...marks.keys()]
         .filter((item) => marks.get(item) === mark)
-        .map((item) => createEntry(picture, mark, drawnItems.get(item).name_string_id));
+        .map((item) => createMarkEntry(item, mark, picture));
 }
 
 function fillBars() {
