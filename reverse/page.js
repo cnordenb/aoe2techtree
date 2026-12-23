@@ -1,5 +1,6 @@
 const loadOriginalFile = loadJson;
 const drawOriginalItem = drawItem;
+const MARK_PICTURES = new Map([['required', '/img/check.png'], ['excluded', '/img/cross.png']]);
 
 function loadCivTree(civName) {
     return new Promise((resolve) => loadOriginalFile(`../data/trees/${civName.toUpperCase()}.json`, resolve));
@@ -42,14 +43,19 @@ function parentsByItem() {
 }
 
 function showMark(node) {
-    const mark = marks.get(itemOf(node.id));
-    node.classList.toggle('is-required', mark === 'required');
-    node.classList.toggle('is-excluded', mark === 'excluded');
+    const picture = MARK_PICTURES.get(marks.get(itemOf(node.id))) ?? null;
+    SVG(node.querySelector('.mark')).attr('href', picture);
 }
 
 function drawMarkableItem(node, elementHeight, treeHeight, draw) {
     drawOriginalItem(node, elementHeight, treeHeight, draw);
+    SVG(`#${node.id}`)
+        .image()
+        .addClass('mark')
+        .size(elementHeight * 0.7, elementHeight * 0.7)
+        .move(node.x + elementHeight * 0.15, node.y - elementHeight * 0.04);
     SVG(`#${node.id}_overlay`)
+        .front()
         .off('click')
         .click(() => {
             moveToNextMark(itemOf(node.id), parentsByItem());

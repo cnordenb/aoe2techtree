@@ -20,16 +20,3 @@
     width: 24px;
     height: 24px;
 }
-
-.node.is-required .node__overlay {
-    fill: rgba(60, 255, 60, 0.3);
-    stroke: #3cff3c;
-    stroke-width: 5px;
-}
-
-.node.is-excluded .node__overlay {
-    fill: rgba(90, 0, 0, 0.35);
-    stroke: #ff2020;
-    stroke-width: 5px;
-    stroke-dasharray: 8 5;
-}
