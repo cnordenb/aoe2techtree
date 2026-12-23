@@ -1,5 +1,5 @@
 #metainfo,
-#rightbar {
+#rightcontent {
     width: 20rem;
 }
 
@@ -11,11 +11,44 @@
 
 #rightbar {
     flex: 0 0 auto;
+    position: relative;
+    height: 100vh;
+}
+
+#rightcontent {
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    height: 100%;
     padding: 1rem;
     overflow: auto;
+}
+
+#rightbarbutton {
+    position: absolute;
+    right: calc(100% + 6px);
+    bottom: 0;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid #4d3617;
+    background: linear-gradient(#4d36174d, #4d36174d), url('../img/Backgrounds/bg_aoe2_hd_paper.jpg');
+    color: inherit;
+    font-size: 1.5em;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#rightbar:has([aria-expanded="false"]) #rightcontent {
+    display: none;
+}
+
+#techtree:has(+ #rightbar [aria-expanded="false"]) {
+    border-right: none;
+}
+
+#rightbarbutton[aria-expanded="false"] {
+    right: 0;
+    transform: scaleX(-1);
 }
 
 #civlist,

@@ -20,33 +20,38 @@
         </div>
         <div id="techtree"></div>
         <div id="rightbar">
-            <ul id="filterlist"></ul>
-            <div class="buildingindex">
-                <hr>
-                <table id="buildingindex__table">
-                </table>
+            <div id="rightcontent">
+                <ul id="filterlist"></ul>
+                <div class="buildingindex">
+                    <hr>
+                    <table id="buildingindex__table">
+                    </table>
+                </div>
+                <div class="key">
+                    <table id="key__table">
+                    </table>
+                </div>
+                <div class="locale-switcher">
+                    <select id="localeselect" onchange="changeLocale()">
+                    </select>
+                </div>
+                <div class="credits">
+                    <p>
+                        <a href="/">» DE</a>
+                        |
+                        A project by <a href="https://siegeengineers.org" rel="author">Siege Engineers</a>.
+                    </p>
+                    <p>
+                        Age of Empires II &copy; Microsoft Corporation.<br>
+                        <b>aoe2techtree</b> was created under Microsoft's
+                        "<a href="https://www.xbox.com/en-us/developers/rules"
+                            rel="nofollow">Game Content Usage Rules</a>"
+                        using assets from Age of Empires II, and it is not endorsed by or affiliated with Microsoft.
+                    </p>
+                </div>
             </div>
-            <div class="key">
-                <table id="key__table">
-                </table>
-            </div>
-            <div class="locale-switcher">
-                <select id="localeselect" onchange="changeLocale()">
-                </select>
-            </div>
-            <div class="credits">
-                <p>
-                    <a href="/">» DE</a>
-                    |
-                    A project by <a href="https://siegeengineers.org" rel="author">Siege Engineers</a>.
-                </p>
-                <p>
-                    Age of Empires II &copy; Microsoft Corporation.<br>
-                    <b>aoe2techtree</b> was created under Microsoft's
-                    "<a href="https://www.xbox.com/en-us/developers/rules" rel="nofollow">Game Content Usage Rules</a>"
-                    using assets from Age of Empires II, and it is not endorsed by or affiliated with Microsoft.
-                </p>
-            </div>
+            <button id="rightbarbutton" type="button" aria-label="Side panel" aria-controls="rightcontent"
+                    aria-expanded="true">»</button>
         </div>
     </div>
 </div>

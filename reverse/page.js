@@ -134,6 +134,10 @@ function fillColourKey() {
     CATEGORIES.forEach((category, position) => addCategoryBox(category, table.rows[position + 1]));
 }
 
+function toggleRightBar({currentTarget: button}) {
+    button.ariaExpanded = button.ariaExpanded !== 'true';
+}
+
 function showReversedTree() {
     drawTree();
     fillColourKey();
@@ -144,3 +148,4 @@ loadJson = loadFileOrMergedTree;
 drawItem = drawMarkableItem;
 displayData = showReversedTree;
 window.addEventListener('resize', fitCivColumns);
+document.getElementById('rightbarbutton').addEventListener('click', toggleRightBar);
