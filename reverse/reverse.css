@@ -19,26 +19,28 @@
 }
 
 #civlist,
-#filterlist ul {
+#filterlist {
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-#civlist,
-#filterlist {
+#civlist {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-content: start;
 }
 
-#civlist li {
+#civlist li,
+#filterlist li {
     display: flex;
     align-items: center;
     gap: 0.4rem;
 }
 
-#civlist img {
+#civlist img,
+#filterlist img {
+    flex: none;
     width: 24px;
     height: 24px;
 }
@@ -46,22 +48,6 @@
 #filterlist {
     flex: 1 1 0;
     min-height: 12rem;
-    gap: 1rem;
+    font-size: 0.85em;
     overflow-y: auto;
-}
-
-#filterlist ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px;
-}
-
-#filterlist img {
-    display: block;
-    width: 32px;
-    height: 32px;
-}
-
-#filterlist > div > img {
-    margin: 0 auto 0.5rem;
 }

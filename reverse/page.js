@@ -38,11 +38,14 @@ function createPicture(address, description) {
     return picture;
 }
 
-function createCivEntry(civName) {
-    const logo = createPicture(`/img/Civs/${civName.toLowerCase()}.png`, '');
+function createEntry(address, description, nameId) {
     const entry = document.createElement('li');
-    entry.append(logo, data.strings[data.civs[civName].name_string_id]);
+    entry.append(createPicture(address, description), formatName(data.strings[nameId]));
     return entry;
+}
+
+function createCivEntry(civName) {
+    return createEntry(`/img/Civs/${civName.toLowerCase()}.png`, '', data.civs[civName].name_string_id);
 }
 
 function listCivs() {
@@ -53,25 +56,15 @@ function listCivs() {
     document.getElementById('civlist').replaceChildren(...entries);
 }
 
-function createItemEntry(item) {
-    const {use_type: kind, picture_index: number, name_string_id: name} = drawnItems.get(item);
-    const entry = document.createElement('li');
-    entry.append(createPicture(`/img/${kind}/${number}.png`, formatName(data.strings[name])));
-    return entry;
-}
-
-function createFilterColumn([mark, picture]) {
-    const items = [...marks.keys()].filter((item) => marks.get(item) === mark);
-    const list = document.createElement('ul');
-    list.append(...items.map(createItemEntry));
-    const column = document.createElement('div');
-    column.append(createPicture(picture, mark), list);
-    return column;
+function createMarkEntries([mark, picture]) {
+    return [...marks.keys()]
+        .filter((item) => marks.get(item) === mark)
+        .map((item) => createEntry(picture, mark, drawnItems.get(item).name_string_id));
 }
 
 function fillBars() {
     listCivs();
-    document.getElementById('filterlist').replaceChildren(...[...MARK_PICTURES].map(createFilterColumn));
+    document.getElementById('filterlist').replaceChildren(...[...MARK_PICTURES].flatMap(createMarkEntries));
 }
 
 const itemOf = (nodeId) => nodeId.split('_', 2).join('_');
