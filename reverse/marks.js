@@ -16,16 +16,13 @@ function withDescendants(item, parents) {
 const isExcluded = (item) => marks.get(item) === 'excluded';
 
 function markRequired(item, parents) {
-    [item, ...ascendantsOf(item, parents)].filter(isExcluded).forEach((each) => removeExcluded(each, parents));
+    [...ascendantsOf(item, parents)].filter(isExcluded).forEach((each) => marks.delete(each));
     marks.set(item, 'required');
 }
 
 function markExcluded(item, parents) {
-    withDescendants(item, parents).forEach((each) => marks.set(each, 'excluded'));
-}
-
-function removeExcluded(item, parents) {
-    withDescendants(item, parents).filter(isExcluded).forEach((each) => marks.delete(each));
+    withDescendants(item, parents).forEach((each) => marks.delete(each));
+    marks.set(item, 'excluded');
 }
 
 function toggleRequired(item, parents) {
@@ -33,7 +30,7 @@ function toggleRequired(item, parents) {
 }
 
 function toggleExcluded(item, parents) {
-    isExcluded(item) ? removeExcluded(item, parents) : markExcluded(item, parents);
+    isExcluded(item) ? marks.delete(item) : markExcluded(item, parents);
 }
 
 function civHasItem(civLists, item) {
