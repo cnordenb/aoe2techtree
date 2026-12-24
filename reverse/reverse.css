@@ -112,3 +112,55 @@
 :lang(pl) #filterlist {
     font-size: 0.78em;
 }
+
+@media (pointer: coarse) {
+    #container {
+        min-height: 0;
+        height: 100dvh;
+    }
+
+    #wrapper {
+        display: grid;
+        grid-template: 50% 50% / min(20rem, 100vw) auto;
+        justify-content: start;
+        min-height: 0;
+    }
+
+    #metainfo,
+    #rightbar {
+        grid-column: 1;
+        width: auto;
+        height: auto;
+        min-height: 0;
+    }
+
+    #metainfo,
+    #rightcontent {
+        overflow: hidden auto;
+    }
+
+    #rightbar {
+        border-top: 6px solid #4d3617;
+    }
+
+    #rightbar:has(#rightbarbutton) #rightcontent {
+        display: flex;
+        width: auto;
+    }
+
+    #rightbarbutton {
+        display: none;
+    }
+
+    #filterlist {
+        flex: none;
+        min-height: 0;
+    }
+
+    #techtree {
+        grid-area: 1 / 2 / span 2;
+        width: auto;
+        overflow: visible;
+        border-right: none;
+    }
+}
